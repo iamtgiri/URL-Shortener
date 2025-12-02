@@ -76,12 +76,12 @@ def initialize_db():
 def fetch_all(conn, query, params=None):
     """
     Execute a SELECT query and return all results.
-    
+
     Args:
         conn: Database connection
         query: SQL query string
         params: Optional tuple of parameters
-    
+
     Returns:
         list of tuples with query results
     """
@@ -126,7 +126,7 @@ def encode_base62(num: int) -> str:
     if num == 0:
         # If ID is zero, return the first character in BASE62
         return BASE62[0]
-    
+
     arr = []  # List to store the encoded characters
     while num:
         num, rem = divmod(num, 62)  # Divide by 62, get remainder
@@ -168,7 +168,7 @@ def create_short_url(conn, original_url: str):
         short_code (str)
     """
     original_url = str(original_url)
-    
+
     # Check for existing short code
     existing = check_url_exists(conn, original_url)
     if existing:
@@ -181,6 +181,7 @@ def create_short_url(conn, original_url: str):
         "WHERE TABLE_SCHEMA = %s AND TABLE_NAME = 'urls'",
         (DB_CONFIG["database"],),
     )
+
     url_id = cursor.fetchone()[0]
     cursor.close()
 
