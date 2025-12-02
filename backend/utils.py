@@ -186,7 +186,7 @@ def create_short_url(conn, original_url: str):
 
     if not url_id:
         raise ValueError("Failed to retrieve next ID for URL shortening")
-    
+
     # Encode the ID to Base62 to create the short code
     short_code = encode_base62(url_id)
 
